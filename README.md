@@ -1,36 +1,22 @@
-# GeeksforGeeks ADGIPS Website
+# GeeksforGeeks ADGIPS
 
-## Installation
+![React](https://img.shields.io/badge/React-17425B?style=flat) ![Vite](https://img.shields.io/badge/Vite-16685F?style=flat) ![Bun](https://img.shields.io/badge/Bun-474779?style=flat)
 
-To get started, follow these steps:
+Chapter website with a team directory, events, departments and contact information.
 
-1. Clone this repository to your local machine.
+![GeeksforGeeks ADGIPS preview](docs/preview.jpg)
 
-```bash
-git clone https://github.com/haroonsaifi17/GFGadgips && cd GFGadgips
+## Getting started
+
+Use Bun 1.5 and Node.js 22.12 or newer.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-2. Install project dependencies using npm
+Open http://localhost:5173. The route map is in `src/App.jsx`. Static hosts must send unknown page paths to `index.html` for client-side routing.
 
-```bash
-npm install
-```
+Run `bun run build` to create a production build.
 
-## Usage
-
-To run the app, use the following command:
-
-```bash
-npm run dev
-```
-
-The app will be accessible at [http://localhost:5173](http://localhost:5173).
-
-### Contribution:
-
-Contributions are welcome! Feel free to submit pull requests or open issues for any suggestions, bug fixes, or improvements.
-
-### License:
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
+[License](LICENSE)

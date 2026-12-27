@@ -6,14 +6,25 @@ function Navbar() {
   const location = useLocation(); 
   const [navStatus, setNavStatus] = useState(false);
 
-  const toggleNav = () => {
-    setNavStatus(!navStatus);
-    if (!navStatus && window.innerWidth <= 770) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-  };
+  React.useEffect(() => {
+    if (!navStatus) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setNavStatus(false);
+    const onKey = (event) => {
+      if (event.key === "Escape") close();
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [navStatus]);
+
+  const closeNav = () => setNavStatus(false);
 
   const isActive = (path) => {
     return location.pathname === path ? "active" : "";
@@ -46,48 +57,48 @@ function Navbar() {
         </div>
         <div
           className={`max-md:fixed max-md:w-[60vw] duration-300  z-10 max-md:h-full max-md:bg-[#1a1a1a] max-md:flex-col items-center max-md:justify-center max-md:shadow flex gap-6 justify-between max-md:top-0 ${
-            navStatus ? "right-0" : "-right-[60vw]"
+            navStatus ? "right-0" : "-right-[60vw] max-md:invisible"
           }`}
         >
-          <Link className={`${isActive("/")} rounded-full ease-out  hover:text-[#7133f5] duration-300`}  onClick={toggleNav} to={"/"}>
+          <Link className={`${isActive("/")} rounded-full ease-out  hover:text-[#7133f5] duration-300`}  onClick={closeNav} to={"/"}>
             Home
           </Link>
           <Link
 className={`${isActive("/about")} rounded-full ease-out  hover:text-[#7133f5]  duration-300`}  
-            onClick={toggleNav}
+            onClick={closeNav}
             to={"/about"}
           >
             About
           </Link>
           <Link 
 className={`${isActive("/team")} rounded-full ease-out  hover:text-[#7133f5] duration-300`}  
-            onClick={toggleNav} to={"/team"}>
+            onClick={closeNav} to={"/team"}>
             Team
           </Link>
           <Link
 className={`${isActive("/department")} rounded-full ease-out  hover:text-[#7133f5]  duration-300`}  
-            onClick={toggleNav}
+            onClick={closeNav}
             to={"/department"}
           >
             Department
           </Link>
           <Link
 className={`${isActive("/events")}  rounded-full ease-out  hover:text-[#7133f5]  duration-300`}  
-            onClick={toggleNav}
+            onClick={closeNav}
             to={"/events"}
           >
             Events
           </Link>
           <Link
 className={`${isActive("/contact")} rounded-full ease-out  hover:text-[#7133f5] duration-300`}  
-            onClick={toggleNav}
+            onClick={closeNav}
             to={"/contact"}
           >
             Contact
           </Link>
         </div>
         <div className=" hidden max-md:block ">
-          <a onClick={toggleNav} className="flex   items-center z-10  relative">
+          <button type="button" aria-label="Navigation menu" aria-expanded={navStatus} onClick={() => setNavStatus(!navStatus)} className="flex   items-center z-10  relative">
             <div className="w-10  flex flex-col ease-out justify-center gap-2 items-end">
               <div
                 className={`h-1 rounded-md w-full  duration-300 bg-white ${
@@ -107,7 +118,7 @@ className={`${isActive("/contact")} rounded-full ease-out  hover:text-[#7133f5] 
                 }`}
               ></div>
             </div>
-          </a>
+          </button>
         </div>
       </div>
     </div>
